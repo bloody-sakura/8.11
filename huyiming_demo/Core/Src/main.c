@@ -55,7 +55,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-STATE_MODE state_mode;
+STATE_MODE state_mode=IDLE;
 /* USER CODE END 0 */
 
 /**
