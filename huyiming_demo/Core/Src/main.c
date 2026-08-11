@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "tim.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -54,7 +55,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+STATE_MODE state_mode;
 /* USER CODE END 0 */
 
 /**
@@ -86,8 +87,9 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
-
+  STATE_MODE flag=IDLE;     
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -97,6 +99,31 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if (key_press_flag == 1 && HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == 0) 
+    {
+        uint32_t duration = HAL_GetTick() - key_press_tick; // 计算总时长
+        
+        if (duration > 50) // 先去抖动（50ms消抖）
+        {
+            if (duration <= 2000) 
+            {
+                state_mode = FLOW; // 短按
+            } 
+            else 
+            {
+                state_mode = PWM;  // 长按（大于2秒）
+            }
+        }
+        
+        key_press_flag = 0; // 清除按键标记，防止重复触发
+    }
+    if(flag!=state_mode)
+    {
+      state_run(IDLE);
+      buzzer(3);
+    }
+    state_run(state_mode);
+    flag=state_mode;
   }
   /* USER CODE END 3 */
 }
@@ -149,27 +176,6 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
-
-/**
-  * @brief  Period elapsed callback in non blocking mode
-  * @note   This function is called  when TIM1 interrupt took place, inside
-  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
-  * a global variable "uwTick" used as application time base.
-  * @param  htim : TIM handle
-  * @retval None
-  */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  /* USER CODE BEGIN Callback 0 */
-
-  /* USER CODE END Callback 0 */
-  if (htim->Instance == TIM1) {
-    HAL_IncTick();
-  }
-  /* USER CODE BEGIN Callback 1 */
-
-  /* USER CODE END Callback 1 */
-}
 
 /**
   * @brief  This function is executed in case of error occurrence.

@@ -8,6 +8,7 @@
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\Drivers\\STM32F4xx_HAL_Driver\\Inc\\Legacy",
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include",
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\Drivers\\CMSIS\\Include",
+                "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\hardware\\Inc",
                 "D:\\Keil5\\ARM\\ARMCLANG\\include",
                 "D:\\Keil5\\ARM\\ARMCLANG\\include\\arm_linux",
                 "D:\\Keil5\\ARM\\ARMCLANG\\include\\arm_linux_compat",
@@ -15,6 +16,7 @@
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\MDK-ARM",
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\Core\\Src",
                 "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\Drivers\\STM32F4xx_HAL_Driver\\Src",
+                "c:\\Users\\hym\\Desktop\\8.11\\huyiming_demo\\hardware\\Src",
                 "${default}"
             ],
             "defines": [
