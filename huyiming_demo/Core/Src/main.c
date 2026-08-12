@@ -110,7 +110,9 @@ int main(void)
     }
     
     /* USER CODE BEGIN 3 */
-
+    Sin_Generate();
+    Vofa_Transmit();
+    HAL_Delay(100U);
   
 
 

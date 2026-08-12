@@ -31,4 +31,5 @@ huyiming_demo/led.o: ..\hardware\Src\led.c ..\hardware\Inc\led.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
   ..\hardware\Inc\state.h ..\hardware\Inc\beep.h ..\hardware\Inc\exit.h \
   ..\Core\Inc\tim.h ..\hardware\Inc\uart.h ..\Core\Inc\usart.h \
-  ..\Core\Inc\gpio.h
+  D:\Keil5\ARM\ARMCLANG\Bin\..\include\string.h \
+  D:\Keil5\ARM\ARMCLANG\Bin\..\include\math.h ..\Core\Inc\gpio.h
