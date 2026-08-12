@@ -102,9 +102,11 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    buzzer(buzzer_times);
+    
     /* USER CODE BEGIN 3 */
-
+    Sin_Generate();
+    Vofa_Transmit();
+    HAL_Dealy(100U);
   
 
 

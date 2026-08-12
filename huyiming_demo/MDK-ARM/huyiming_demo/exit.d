@@ -31,4 +31,5 @@ huyiming_demo/exit.o: ..\hardware\Src\exit.c ..\hardware\Inc\exit.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
   ..\hardware\Inc\state.h ..\hardware\Inc\led.h ..\Core\Inc\gpio.h \
   ..\Core\Inc\tim.h ..\hardware\Inc\beep.h ..\hardware\Inc\uart.h \
-  ..\Core\Inc\usart.h
+  ..\Core\Inc\usart.h D:\Keil5\ARM\ARMCLANG\Bin\..\include\string.h \
+  D:\Keil5\ARM\ARMCLANG\Bin\..\include\math.h

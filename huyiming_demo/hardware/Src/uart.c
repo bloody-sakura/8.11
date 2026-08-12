@@ -48,6 +48,26 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         //重新开启空闲回调
     }
 }
+
+
+
 /*HAL_UART_Transmit_IT*/
 //DMA：把IT换成DMA
 //HAL_UART_Transmit(&huart1,rx_buffer,Size,100);发送函数
+volatile uint8_t sin_buffer[8] = {0};
+void Vofa_Transmit()
+{
+    HAL_UART_Transmit(&huart1,sin_buffer,sizeof(sin_buffer),100);
+}
+
+void Sin_Generate()
+{
+    static float x=0;
+    float sin_value=sinf(x);
+    memcpy(sin_buffer,(uint8_t*)&sin_value,sizeof(float));
+    sin_buffer[4] = 0x00;
+    sin_buffer[5] = 0x00;
+    sin_buffer[6] = 0x80;
+    sin_buffer[7] = 0x7f;
+    x+=0.1f;
+}

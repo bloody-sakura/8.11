@@ -21,13 +21,63 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.9.0
 Dialog DLL:      TCM.DLL V1.56.1.0
  
 <h2>Project:</h2>
-C:\Users\hym\Desktop\8.11\huyiming_demo\MDK-ARM\huyiming_demo.uvprojx
+c:\Users\hym\Desktop\8.11\huyiming_demo\MDK-ARM\huyiming_demo.uvprojx
 Project File Date:  08/12/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.18', folder: 'D:\Keil5\ARM\ARMCLANG\Bin'
 Build target 'huyiming_demo'
-"huyiming_demo\huyiming_demo.axf" - 0 Error(s), 0 Warning(s).
+compiling gpio.c...
+compiling beep.c...
+compiling exit.c...
+compiling stm32f4xx_hal_msp.c...
+compiling dma.c...
+compiling tim.c...
+compiling led.c...
+compiling stm32f4xx_it.c...
+../hardware/Src/state.c(39): warning: non-void function does not return a value [-Wreturn-type]
+}
+^
+1 warning generated.
+compiling state.c...
+compiling usart.c...
+compiling main.c...
+../hardware/Src/uart.c(7): warning: passing 'volatile uint8_t[5]' (aka 'volatile unsigned char[5]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    HAL_UART_Receive_IT(&huart1, rx_buffer, 5);//等长中断开启函数
+                                 ^~~~~~~~~
+../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(748): note: passing argument to parameter 'pData' here
+HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+                                                                          ^
+../hardware/Src/uart.c(26): warning: passing 'volatile uint8_t[5]' (aka 'volatile unsigned char[5]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+        HAL_UART_Receive_IT(&huart1, rx_buffer, 5);//重新开启等长中断
+                                     ^~~~~~~~~
+../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(748): note: passing argument to parameter 'pData' here
+HAL_StatusTypeDef HAL_UART_Receive_IT(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+                                                                          ^
+../hardware/Src/uart.c(47): warning: passing 'volatile uint8_t[5]' (aka 'volatile unsigned char[5]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+        HAL_UARTEx_ReceiveToIdle_IT(&huart1, rx_buffer, sizeof(rx_buffer));
+                                             ^~~~~~~~~
+../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(757): note: passing argument to parameter 'pData' here
+HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_IT(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
+                                                                                  ^
+../hardware/Src/uart.c(60): warning: passing 'volatile uint8_t[8]' (aka 'volatile unsigned char[8]') to parameter of type 'const uint8_t *' (aka 'const unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    HAL_UART_Transmit(&huart1,sin_buffer,sizeof(sin_buffer),100);
+                              ^~~~~~~~~~
+../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(745): note: passing argument to parameter 'pData' here
+HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size, uint32_t Timeout);
+                                                                              ^
+../hardware/Src/uart.c(67): warning: passing 'volatile uint8_t[8]' (aka 'volatile unsigned char[8]') to parameter of type 'void *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+    memcpy(sin_buffer,(uint8_t*)&sin_value,sizeof(float));
+           ^~~~~~~~~~
+D:\Keil5\ARM\ARMCLANG\Bin\..\include\string.h(58): note: passing argument to parameter here
+extern _ARMABI void *memcpy(void * __restrict /*s1*/,
+                                                    ^
+5 warnings generated.
+compiling uart.c...
+linking...
+Program Size: Code=15448 RO-data=456 RW-data=12 ZI-data=5588  
+FromELF: creating hex file...
+"huyiming_demo\huyiming_demo.axf" - 0 Error(s), 6 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -50,7 +100,7 @@ Package Vendor: Keil
 
    * Component: ARM::CMSIS:CORE:5.6.0
       Include file:  CMSIS/Core/Include/tz_context.h
-Build Time Elapsed:  00:00:00
+Build Time Elapsed:  00:00:01
 </pre>
 </body>
 </html>
