@@ -5,7 +5,7 @@ volatile uint8_t SIGNAL=0;
 void UART_Start_Receive(void)//开启中断函数
 {
     //HAL_UART_Receive_IT(&huart1, rx_buffer, 5);//等长中断开启函数
-    HAL_UARTEx_ReceiveToIdle_DMA(&huart1,rx_buffer,sizeof(rx_buffer));//空闲中断开启函数
+    HAL_UARTEx_ReceiveToIdle_IT(&huart1,rx_buffer,sizeof(rx_buffer));//空闲中断开启函数
 }
 
 
