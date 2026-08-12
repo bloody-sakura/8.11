@@ -51,7 +51,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
 
 
 
-/*HAL_UART_Transmit_IT*/
+
 //DMA：把IT换成DMA
 //HAL_UART_Transmit(&huart1,rx_buffer,Size,100);发送函数
 volatile uint8_t sin_buffer[8] = {0};
