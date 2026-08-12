@@ -47,7 +47,6 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
         }
         SIGNAL=1;
         //空闲中断结束
-        __HAL_UART_CLEAR_IDLEFLAG(&huart1);
         //HAL_UART_Transmit(&huart1,rx_buffer,Size,100);
         HAL_UARTEx_ReceiveToIdle_IT(&huart1, rx_buffer, sizeof(rx_buffer));
         //重新开启空闲回调

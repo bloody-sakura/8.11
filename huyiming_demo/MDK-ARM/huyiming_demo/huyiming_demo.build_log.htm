@@ -33,7 +33,7 @@ Build target 'huyiming_demo'
 ../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(757): note: passing argument to parameter 'pData' here
 HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_IT(UART_HandleTypeDef *huart, uint8_t *pData, uint16_t Size);
                                                                                   ^
-../hardware/Src/uart.c(52): warning: passing 'volatile uint8_t[5]' (aka 'volatile unsigned char[5]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+../hardware/Src/uart.c(51): warning: passing 'volatile uint8_t[5]' (aka 'volatile unsigned char[5]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
         HAL_UARTEx_ReceiveToIdle_IT(&huart1, rx_buffer, sizeof(rx_buffer));
                                              ^~~~~~~~~
 ../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_uart.h(757): note: passing argument to parameter 'pData' here
@@ -42,7 +42,7 @@ HAL_StatusTypeDef HAL_UARTEx_ReceiveToIdle_IT(UART_HandleTypeDef *huart, uint8_t
 2 warnings generated.
 compiling uart.c...
 linking...
-Program Size: Code=15326 RO-data=458 RW-data=12 ZI-data=5588  
+Program Size: Code=15298 RO-data=458 RW-data=12 ZI-data=5588  
 FromELF: creating hex file...
 "huyiming_demo\huyiming_demo.axf" - 0 Error(s), 2 Warning(s).
 
