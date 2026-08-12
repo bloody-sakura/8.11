@@ -2,7 +2,9 @@
 "huyiming_demo\startup_stm32f405xx.o"
 "huyiming_demo\main.o"
 "huyiming_demo\gpio.o"
+"huyiming_demo\dma.o"
 "huyiming_demo\tim.o"
+"huyiming_demo\usart.o"
 "huyiming_demo\stm32f4xx_it.o"
 "huyiming_demo\stm32f4xx_hal_msp.o"
 "huyiming_demo\stm32f4xx_hal_tim.o"
@@ -20,11 +22,13 @@
 "huyiming_demo\stm32f4xx_hal_cortex.o"
 "huyiming_demo\stm32f4xx_hal.o"
 "huyiming_demo\stm32f4xx_hal_exti.o"
+"huyiming_demo\stm32f4xx_hal_uart.o"
 "huyiming_demo\system_stm32f4xx.o"
 "huyiming_demo\beep.o"
 "huyiming_demo\exit.o"
 "huyiming_demo\led.o"
 "huyiming_demo\state.o"
+"huyiming_demo\uart.o"
 --strict --scatter "huyiming_demo\huyiming_demo.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

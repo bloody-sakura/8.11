@@ -18,7 +18,9 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "dma.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -87,9 +89,12 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM3_Init();
+  MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  STATE_MODE flag=IDLE;     
+  STATE_MODE flag=IDLE;
+  UART_Start_Receive();//开启接受中断   
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -97,25 +102,29 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    buzzer(buzzer_times);
     /* USER CODE BEGIN 3 */
-    if (key_press_flag == 1 && HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == 0) 
+
+  
+
+
+    /*if (key_press_flag == 1 && HAL_GPIO_ReadPin(INPUT_1_GPIO_Port, INPUT_1_Pin) == 0) 
     {
-        uint32_t duration = HAL_GetTick() - key_press_tick; // 计算总时长
+        uint32_t duration = HAL_GetTick() - key_press_tick; 
         
-        if (duration > 50) // 先去抖动（50ms消抖）
+        if (duration > 50) 
         {
             if (duration <= 2000) 
             {
-                state_mode = FLOW; // 短按
+                state_mode = FLOW; 
             } 
             else 
             {
-                state_mode = PWM;  // 长按（大于2秒）
+                state_mode = PWM; 
             }
         }
         
-        key_press_flag = 0; // 清除按键标记，防止重复触发
+        key_press_flag = 0; 
     }
     if(flag!=state_mode)
     {
@@ -123,7 +132,7 @@ int main(void)
       buzzer(3);
     }
     state_run(state_mode);
-    flag=state_mode;
+    flag=state_mode;*/
   }
   /* USER CODE END 3 */
 }

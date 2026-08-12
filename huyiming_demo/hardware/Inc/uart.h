@@ -1,0 +1,13 @@
+#ifndef UART
+#define UART
+
+#include "main.h"
+#include "usart.h"
+
+extern volatile uint8_t buzzer_times;
+extern volatile uint8_t rx_buffer[];
+
+void UART_Start_Receive(void);
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart);
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size);
+#endif
