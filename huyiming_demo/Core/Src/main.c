@@ -94,6 +94,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   STATE_MODE flag=IDLE;
+ 
   UART_Start_Receive();//开启接受中断   
   /* USER CODE END 2 */
 
@@ -102,7 +103,12 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+    if(SIGNAL==1)
+    {
     buzzer(buzzer_times);
+    SIGNAL=0;
+    }
+    
     /* USER CODE BEGIN 3 */
 
   

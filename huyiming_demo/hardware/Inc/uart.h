@@ -6,6 +6,7 @@
 
 extern volatile uint8_t buzzer_times;
 extern volatile uint8_t rx_buffer[];
+extern volatile uint8_t SIGNAL;
 
 void UART_Start_Receive(void);
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart);
