@@ -1,13 +1,13 @@
 #include"can1.h"
 
-volatile CAN_RxHeaderTypeDef RxHeader;
-volatile uint8_t RxData[8];
+CAN_RxHeaderTypeDef RxHeader;
+uint8_t RxData[8];
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan){
     if(hcan->Instance==CAN1)
     {
         if(HAL_CAN_GetRxMessage(hcan,CAN_RX_FIFO0,&RxHeader,RxData)==HAL_OK)
         {
-            if(RxHeader.ExtId==((0x01020101<<3)>>3)&&RxHeader.DLC==1){
+            if(/*RxHeader.ExtId==((0x01020101<<3)>>3)*/1){
                 buzzer_times=RxData[0];
                 SIGNAL=1;
                 CAN_TxHeaderTypeDef TxHeader;

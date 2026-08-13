@@ -21,30 +21,17 @@ Target DLL:      STLink\ST-LINKIII-KEIL_SWO.dll V3.0.9.0
 Dialog DLL:      TCM.DLL V1.56.1.0
  
 <h2>Project:</h2>
-C:\Users\hym\Desktop\8.11\huyiming_demo\MDK-ARM\huyiming_demo.uvprojx
+c:\Users\hym\Desktop\8.11\huyiming_demo\MDK-ARM\huyiming_demo.uvprojx
 Project File Date:  08/13/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.18', folder: 'D:\Keil5\ARM\ARMCLANG\Bin'
 Build target 'huyiming_demo'
-../hardware/Src/can1.c(8): warning: passing 'volatile CAN_RxHeaderTypeDef *' to parameter of type 'CAN_RxHeaderTypeDef *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
-        if(HAL_CAN_GetRxMessage(hcan,CAN_RX_FIFO0,&RxHeader,RxData)==HAL_OK)
-                                                  ^~~~~~~~~
-../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_can.h(695): note: passing argument to parameter 'pHeader' here
-                                       CAN_RxHeaderTypeDef *pHeader, uint8_t aData[]);
-                                                            ^
-../hardware/Src/can1.c(8): warning: passing 'volatile uint8_t[8]' (aka 'volatile unsigned char[8]') to parameter of type 'uint8_t *' (aka 'unsigned char *') discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
-        if(HAL_CAN_GetRxMessage(hcan,CAN_RX_FIFO0,&RxHeader,RxData)==HAL_OK)
-                                                            ^~~~~~
-../Drivers/STM32F4xx_HAL_Driver/Inc\stm32f4xx_hal_can.h(695): note: passing argument to parameter 'aData' here
-                                       CAN_RxHeaderTypeDef *pHeader, uint8_t aData[]);
-                                                                             ^
-2 warnings generated.
 compiling can1.c...
 linking...
-Program Size: Code=20770 RO-data=458 RW-data=12 ZI-data=5668  
+Program Size: Code=20614 RO-data=458 RW-data=12 ZI-data=5668  
 FromELF: creating hex file...
-"huyiming_demo\huyiming_demo.axf" - 0 Error(s), 2 Warning(s).
+"huyiming_demo\huyiming_demo.axf" - 0 Error(s), 0 Warning(s).
 
 <h2>Software Packages used:</h2>
 

@@ -4,7 +4,7 @@
 
 #include "uart.h"
 #include "can.h"
-extern volatile uint8_t RxData[];
-extern volatile CAN_RxHeaderTypeDef RxHeader;
+extern uint8_t RxData[];
+extern CAN_RxHeaderTypeDef RxHeader;
 void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan);
 #endif
