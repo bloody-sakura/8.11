@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "can.h"
 #include "dma.h"
 #include "tim.h"
 #include "usart.h"
@@ -92,10 +93,11 @@ int main(void)
   MX_DMA_Init();
   MX_TIM3_Init();
   MX_USART1_UART_Init();
+  MX_CAN1_Init();
   /* USER CODE BEGIN 2 */
   STATE_MODE flag=IDLE;
  
-  UART_Start_Receive();//开启接受中断   
+  UART_Start_Receive();//开启接受中断?   
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -103,13 +105,13 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
     if(SIGNAL==1)
     {
     buzzer(buzzer_times);
     SIGNAL=0;
     }
-    
-    /* USER CODE BEGIN 3 */
     Sin_Generate();
     Vofa_Transmit();
     HAL_Delay(100U);
