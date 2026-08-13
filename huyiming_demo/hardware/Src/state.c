@@ -1,5 +1,5 @@
 #include "state.h"
-
+STATE_MODE state_mode;
 int state_run(STATE_MODE state_mode)
 {
     static uint8_t flag=0;

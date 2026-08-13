@@ -21,6 +21,7 @@ huyiming_demo/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h \
@@ -31,6 +32,7 @@ huyiming_demo/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
   ..\hardware\Inc\state.h ..\hardware\Inc\led.h ..\Core\Inc\gpio.h \
   ..\Core\Inc\tim.h ..\hardware\Inc\beep.h ..\hardware\Inc\exit.h \
-  ..\hardware\Inc\uart.h ..\Core\Inc\usart.h \
+  ..\hardware\Inc\can1.h ..\hardware\Inc\uart.h ..\Core\Inc\usart.h \
   D:\Keil5\ARM\ARMCLANG\Bin\..\include\string.h \
-  D:\Keil5\ARM\ARMCLANG\Bin\..\include\math.h ..\Core\Inc\dma.h
+  D:\Keil5\ARM\ARMCLANG\Bin\..\include\math.h ..\Core\Inc\can.h \
+  ..\Core\Inc\dma.h

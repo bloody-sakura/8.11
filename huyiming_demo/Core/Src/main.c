@@ -58,7 +58,7 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-STATE_MODE state_mode=IDLE;
+
 /* USER CODE END 0 */
 
 /**
@@ -97,7 +97,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   STATE_MODE flag=IDLE;
  
-  UART_Start_Receive();//开启接受中断?   
+  UART_Start_Receive();//开启接受中断   
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -111,10 +111,12 @@ int main(void)
     {
     buzzer(buzzer_times);
     SIGNAL=0;
+    buzzer_times=0;
     }
-    Sin_Generate();
+    state_run(state_mode);
+    /*Sin_Generate();
     Vofa_Transmit();
-    HAL_Delay(100U);
+    HAL_Delay(100U);*/
   
 
 
